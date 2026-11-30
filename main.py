@@ -21,11 +21,9 @@ def main() -> None:
     assert 1 <= len(text) <= 199, f"entry length {len(text)} out of range"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
-    os.chmod(out_dir, 0o755)
     out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
-    os.chmod(out_path, 0o644)
     print(f"characters: {len(text)}")
 
 
